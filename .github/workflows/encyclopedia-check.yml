@@ -10,5 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node normalize-site.mjs
       - run: node prepare-seo.mjs
+      - run: node generate-sitemap.mjs
       - run: node check-links.mjs
+      - run: node audit-site.mjs
