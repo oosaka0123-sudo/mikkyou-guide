@@ -24,7 +24,7 @@ function extract(html, re, fallback = "") {
 if (!fs.existsSync(ROOT)) process.exit(0);
 
 let changed = 0;
-for (const file of walk(ROOT).filter((f) => f.endsWith(path.sep + "index.html"))) {
+for (const file of walk(ROOT).filter((f) => f !== path.join(ROOT, "index.html") && f.endsWith(path.sep + "index.html"))) {
   let html = fs.readFileSync(file, "utf8");
   if (html.includes(MARKER)) continue;
 
@@ -110,6 +110,7 @@ for (const [file, type, parents] of HUBS) {
   if (file === "index.html") {
     graph[0]["@id"] = SITE + "/#website";
     graph[0].url = SITE + "/";
+    delete graph[0].isPartOf;
     graph[0].publisher = { "@type": "Organization", name: "密教図譜", url: SITE + "/" };
   } else {
     const items = parents.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] }));
