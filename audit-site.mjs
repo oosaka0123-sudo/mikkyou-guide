@@ -52,8 +52,8 @@ for(const file of htmlFiles){
   if(desc.length<50) warnings.push(name+": short meta description ("+desc.length+")");
   if(desc.length>180) warnings.push(name+": long meta description ("+desc.length+")");
   if(/^articles\/[^/]+\/index\.html$/.test(name)){
-    if(!s.includes("<h2>参照</h2>")) errors.push(name+": missing references section");
-    if(!s.includes("関連して読む")) errors.push(name+": missing related-reading section");
+    if(!/<h2(?:\s[^>]*)?>(?:参照|参考資料と出典|参考文献・出典)<\/h2>/u.test(s)) errors.push(name+": missing references section");
+    if(!/<h2(?:\s[^>]*)?>(?:関連して読む|さらに学ぶ|関連記事|次に読む)<\/h2>/u.test(s)) errors.push(name+": missing related-reading section");
     if(!s.includes('data-mikkyou-structured="1"')) errors.push(name+": missing Article structured data");
   }
   if(name!=="404.html" && !/^articles\/[^/]+\/index\.html$/.test(name) && !s.includes('data-mikkyou-page-structured="1"')){
